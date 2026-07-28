@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PREMIER - Work</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800&amp;family=Hanken+Grotesk:wght@400&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#fed488",
+                        "on-background": "#1a1c1a",
+                        "surface": "#faf9f6",
+                        "surface-container": "#efeeeb",
+                        "primary": "#000000",
+                        "on-primary-fixed-variant": "#39475f",
+                        "surface-container-low": "#f4f3f0",
+                        "primary-fixed-dim": "#b9c7e4",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5d4124",
+                        "on-primary-fixed": "#0d1c32",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#2b1701",
+                        "secondary-fixed-dim": "#e9c176",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#2b1701",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f2f1ee",
+                        "inverse-primary": "#b9c7e4",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdcbd",
+                        "surface-container-highest": "#e3e2df",
+                        "secondary-fixed": "#ffdea5",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#785a1a",
+                        "background": "#faf9f6",
+                        "on-secondary-fixed": "#261900",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#515f78",
+                        "outline-variant": "#c5c6cd",
+                        "outline": "#75777e",
+                        "surface-bright": "#faf9f6",
+                        "on-tertiary-container": "#9f7d5b",
+                        "primary-container": "#0d1c32",
+                        "on-surface": "#1a1c1a",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "surface-dim": "#dbdad7",
+                        "on-primary-container": "#76849f",
+                        "inverse-surface": "#2f312f",
+                        "secondary": "#775a19",
+                        "tertiary-fixed-dim": "#e7bf99",
+                        "primary-fixed": "#d6e3ff",
+                        "tertiary": "#000000",
+                        "on-surface-variant": "#44474d",
+                        "surface-container-high": "#e9e8e5",
+                        "surface-variant": "#e3e2df"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "160px",
+                        "margin-mobile": "24px",
+                        "margin-desktop": "80px",
+                        "gutter": "32px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Anybody", "sans-serif"],
+                        "display-lg": ["Anybody", "sans-serif"],
+                        "display-2xl": ["Anybody", "sans-serif"],
+                        "label-caps": ["JetBrains Mono", "monospace"],
+                        "body-lg": ["Hanken Grotesk", "sans-serif"],
+                        "body-md": ["Hanken Grotesk", "sans-serif"],
+                        "display-lg-mobile": ["Anybody", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "display-2xl": ["120px", { "lineHeight": "110px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            cursor: default;
+        }
+
+        /* Custom Cursor */
+        #custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: theme('colors.primary');
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+            mix-blend-mode: multiply;
+        }
+
+        body:has(a:hover, button:hover, .interactive-card:hover) #custom-cursor {
+            width: 60px;
+            height: 60px;
+            background-color: theme('colors.primary-container');
+            opacity: 0.15;
+        }
+
+        /* Smooth Scroll & Animations */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Image Scale on Hover */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom-container img {
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .interactive-card:hover .img-zoom-container img {
+            transform: scale(1.05);
+        }
+
+        /* 3D Tilt Effect */
+        .tilt-card {
+            transition: transform 0.4s ease-out;
+            transform-style: preserve-3d;
+        }
+        
+        /* Typography utilities for spacing */
+        .kerning-tight { letter-spacing: -0.04em; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-secondary-container selection:text-on-secondary-container">
+<div class="hidden md:block" id="custom-cursor"></div>
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 left-0 w-full bg-surface/80 dark:bg-background/80 backdrop-blur-md flex justify-between items-center px-margin-mobile md:px-margin-desktop py-unit z-50">
+<a class="font-display-lg text-headline-md tracking-tighter text-primary dark:text-on-background hover:opacity-80 transition-opacity" href="#">PREMIER</a>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-label-caps text-label-caps text-primary dark:text-on-background border-b-2 border-primary dark:border-on-background pb-1 hover:text-primary dark:hover:text-on-background transition-colors duration-300 cursor-none" href="#" style="transform-origin: center; transition: transform 0.2s; ">Work</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-background transition-colors duration-300 cursor-none" href="#" style="transform-origin: center; transition: transform 0.2s; ">Services</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-background transition-colors duration-300 cursor-none" href="#" style="transform-origin: center; transition: transform 0.2s; ">About</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-background transition-colors duration-300 cursor-none" href="#" style="transform-origin: center; transition: transform 0.2s; ">Journal</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-background transition-colors duration-300 cursor-none" href="#" style="transform-origin: center; transition: transform 0.2s; ">Careers</a>
+</div>
+<button class="hidden md:block font-label-caps text-label-caps bg-primary text-on-primary px-6 py-3 rounded-DEFAULT hover:scale-95 transition-transform duration-300 cursor-none">
+            Connect
+        </button>
+<!-- Mobile Menu Icon (simplified) -->
+<button class="md:hidden text-primary cursor-none">
+<span class="material-symbols-outlined text-[32px]">menu</span>
+</button>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[120px] pb-section-gap">
+<!-- Header Section -->
+<header class="px-margin-mobile md:px-margin-desktop mb-section-gap reveal-on-scroll is-visible">
+<h1 class="font-display-lg-mobile md:font-display-2xl text-display-lg-mobile md:text-display-2xl text-primary kerning-tight mb-8">Selected<br/>Works</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">A curated archive of our most defining projects, illustrating a relentless pursuit of editorial precision and kinetic minimalism.</p>
+</header>
+<!-- Asymmetric Masonry Grid -->
+<section class="px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter md:gap-y-32">
+<!-- Project 1 (Large, left-aligned) -->
+<article class="md:col-span-8 interactive-card group cursor-none reveal-on-scroll">
+<div class="img-zoom-container mb-6 rounded-DEFAULT shadow-[0_25px_50px_-12px_rgba(10,25,47,0.08)] bg-surface-variant aspect-[16/9] tilt-card">
+<img alt="Project Image" class="w-full h-full object-cover" data-alt="A sophisticated architectural visualization of a modern, minimalist concrete and glass gallery space bathed in harsh, high-contrast sunlight. The scene features clean lines, deep shadows, and expansive negative space, reflecting a premium editorial aesthetic. The lighting highlights the texture of the raw materials, presenting an image of refined luxury and structural authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANbU7ysSgo2LQYF7rfU_pwx5lSOU5cHVBXbP9PeIRZfzj_YCjfFX1SWhSs6LusHeRHNubJ0V3PmCE_McpqEcMFFIgC7QJnF7w7D_uXUQuxwNz2rVWvj8HL8jbf-UnkLdOti0UdRfmMlhaIDBarf6pcVvO7BWLG0DuKxILLg6NxzR-bCnCgQDVLNe-bhMsQTGdShp3LLIiCyyntsLMWULCn7qWl4G_4_78fljvJ8MyM7tfZM3vNIlkO"/>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Architecture</span>
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-primary-container transition-colors duration-300">The Neue Pavilion</h2>
+</div>
+</article>
+<!-- Spacer for masonry effect -->
+<div class="hidden md:block md:col-span-4"></div>
+<!-- Project 2 (Small, right-aligned) -->
+<div class="hidden md:block md:col-span-5"></div>
+<article class="md:col-span-7 interactive-card group cursor-none reveal-on-scroll mt-12 md:mt-0">
+<div class="img-zoom-container mb-6 rounded-DEFAULT shadow-[0_25px_50px_-12px_rgba(10,25,47,0.08)] bg-surface-variant aspect-[4/5] tilt-card">
+<img alt="Project Image" class="w-full h-full object-cover" data-alt="A striking editorial fashion photograph featuring avant-garde garments with sharp, geometric silhouettes against a stark, off-white studio background. The lighting is crisp and directional, emphasizing the texture of the fabrics and creating deep, dramatic shadows. The composition uses intentional asymmetry, conveying a sense of fast, decisive high-fashion polish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEXuSrmeeOkOIEEAeZVdYIJUnOoL_nnOGetcQ7LWtZpLZ5P82_e93LBmqXYbhC8KDxQlcwX5nV2GiKa37skAEc2LNoV0DHSh1jmcV21C-7eMfn5p972V0WTeXMOIL0L1w1b8u8_MH6g0HJHhAKFreV1QVXUXkpc22QTA0baSwa6DcRD8KAyt6ONh_f4anY07BB9kusTDvO4DoMV54RvQTgA9aItlQ9yMFNbW2nXPvQdRqCsYUQjvPn"/>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Editorial Campaign</span>
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-primary-container transition-colors duration-300">Form &amp; Void</h2>
+</div>
+</article>
+<!-- Project 3 (Full width banner style) -->
+<article class="md:col-span-12 interactive-card group cursor-none reveal-on-scroll mt-12 md:mt-0">
+<div class="img-zoom-container mb-6 rounded-DEFAULT shadow-[0_25px_50px_-12px_rgba(10,25,47,0.08)] bg-surface-variant aspect-[21/9] tilt-card">
+<img alt="Project Image" class="w-full h-full object-cover" data-alt="A close-up, highly detailed shot of a bespoke physical product interface—perhaps a high-end audio receiver or camera. The image focuses on machined aluminum dials and crisp typography printed on the metal surface. The lighting is cinematic, highlighting the tactile quality of the materials and the precision of the manufacturing, embodying technical excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChY-0rWLV28MieC78DgEMKmwS1IHVHoQIJoa1QuUGW5P_IHeRZD4EcwA8zT_dg0Q0ziLid5QBcviDQVZMpQDliCtdeK03wCOggKMJ4omhlAQ7Nbh25QiGJjXdVQaEl48q5iyBZ2zrzK0No88u4oeqVDUXoD60fT5oAR19DJZcxWfdsPc0p9hMh--zAQncBb8uISwexxkv0rXPwjWoNR0JINt1POFr_FAT7wyss4eRkdZ1bZ8pvk9pU"/>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Industrial Design</span>
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-primary-container transition-colors duration-300">Tactile Precision Audio</h2>
+</div>
+</article>
+<!-- Project 4 (Medium, left-aligned) -->
+<article class="md:col-span-6 interactive-card group cursor-none reveal-on-scroll mt-12 md:mt-0">
+<div class="img-zoom-container mb-6 rounded-DEFAULT shadow-[0_25px_50px_-12px_rgba(10,25,47,0.08)] bg-surface-variant aspect-square tilt-card">
+<img alt="Project Image" class="w-full h-full object-cover" data-alt="An abstract, kinetic digital art piece showing fluid, metallic shapes frozen in motion against a deep navy background. The forms seem to intersect and warp space, reflecting subtle warm and cool light sources. The aesthetic is clean, fast, and futuristic, representing modern digital innovation and high-performance visual processing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBItj5lEqrqFg8o7yjVmDtUNR2Ctv5cFE0lGsX2vaRxLzZoVG1kBmDawzMdKnzNM9ubk9MhDkmEWYTwg2Mk1PYkJhl3C5nQha027yKROsv68nQRAYlBLXfXUCBz0Bjp2qr62NMIcDYAvwqRgSdiFLEpXJj85of6Dch4qR_Qem3MsvKzJeZ8QwBrrSiZGSJDeZJa47P3THLntwqVloAxzGVyzusakNK17tssFhcpWH-jhv-GQRAzbJX7"/>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Digital Experience</span>
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-primary-container transition-colors duration-300">Fluid Dynamics Engine</h2>
+</div>
+</article>
+<!-- Project 5 (Medium, right-aligned) -->
+<article class="md:col-span-6 interactive-card group cursor-none reveal-on-scroll mt-12 md:mt-32">
+<div class="img-zoom-container mb-6 rounded-DEFAULT shadow-[0_25px_50px_-12px_rgba(10,25,47,0.08)] bg-surface-variant aspect-[3/4] tilt-card">
+<img alt="Project Image" class="w-full h-full object-cover" data-alt="A beautifully printed editorial publication laid open on a smooth stone surface. The layout visible on the pages features bold typography and expansive negative space. A sharp shadow is cast across the spread, adding atmospheric depth. The scene communicates intellectual breathing room and the structural authority of high-end print media." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoN3QxKOje6a84lyhrog9Oj6ooLc8sWGK9KgVV-npzQBjHhCMYXDsNRfG8_V8MyFg8OYvRwsf-HxR-OOUVmUdBu1mnwBMo6VFsCF_cEeIEjcbEaYuyDe5S8YSyAYAjrOf_C1wRlBxvU2BQm-FD4GB1mkvY7BLY4B_D5NjrwTnLiBXDZ6H_lr_T6ee9Q8RMyrrXhD2Cp8BBkIAI2pzMOG-o21_JFSRppFIyAOON0olpSmeXNQoHxjkA"/>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Print Archive</span>
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-primary-container transition-colors duration-300">Volume 04: Space</h2>
+</div>
+</article>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface dark:bg-background px-margin-mobile md:px-margin-desktop py-section-gap w-full flex flex-col items-center">
+<div class="bg-gradient-to-r from-transparent via-outline-variant to-transparent h-[1px] mb-8 w-full"></div>
+<h2 class="font-display-lg text-headline-md text-primary dark:text-on-background mb-8">PREMIER</h2>
+<div class="flex gap-gutter mb-12">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors duration-300 cursor-none hover:scale-98 inline-block" href="#">Instagram</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors duration-300 cursor-none hover:scale-98 inline-block" href="#">LinkedIn</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors duration-300 cursor-none hover:scale-98 inline-block" href="#">Twitter</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors duration-300 cursor-none hover:scale-98 inline-block" href="#">Vimeo</a>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant text-center tracking-widest">
+            © 2024 PREMIER ARCHIVE. ALL RIGHTS RESERVED.
+        </p>
+</footer>
+<!-- Interactive Scripts -->
+<script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('custom-cursor');
+        
+        if (window.matchMedia("(min-width: 768px)").matches) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+        }
+
+        // Scroll Reveal Logic
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // 3D Tilt Logic
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -5; // Max 5 deg
+                const rotateY = ((x - centerX) / centerX) * 5;  // Max 5 deg
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+            });
+        });
+    </script>
+</body></html>
